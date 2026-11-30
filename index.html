@@ -3,144 +3,288 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>NBA FRONT OFFICE | 總管模擬器</title>
+<title>NBA FRONT OFFICE | Ultimate GM Simulator</title>
 <style>
 :root{--bg:#080d18;--panel:#111a2b;--panel2:#162238;--line:#263650;--text:#edf4ff;--muted:#91a2bd;--blue:#38bdf8;--cyan:#67e8f9;--green:#4ade80;--red:#fb7185;--gold:#fbbf24}
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 75% -10%,#17335b 0,transparent 42%),var(--bg);color:var(--text);font-family:Inter,"Noto Sans TC",system-ui,-apple-system,sans-serif;min-height:100vh}
-button,select{font:inherit}button{cursor:pointer;transition:.18s ease}button:focus-visible,select:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
-.wrap{max-width:1240px;margin:auto;padding:24px 22px 50px}.topbar{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:25px}.brand{display:flex;align-items:center;gap:13px}.logo{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;background:linear-gradient(145deg,#38bdf8,#2563eb);font-size:25px;box-shadow:0 8px 30px #0ea5e955}.eyebrow{color:var(--blue);font-size:11px;font-weight:800;letter-spacing:2px}.brand h1{font-size:19px;letter-spacing:1.5px;margin:2px 0 0}.season{border:1px solid #245276;background:#0d2439;color:var(--cyan);border-radius:999px;padding:8px 12px;font-size:11px;font-weight:800;letter-spacing:1px}
-.hero{display:flex;align-items:flex-end;justify-content:space-between;gap:18px;margin-bottom:20px}.hero h2{font-size:clamp(27px,4vw,40px);line-height:1.1;margin:7px 0 10px;letter-spacing:-1px}.hero p{margin:0;color:var(--muted);font-size:14px;line-height:1.7}.team-select{min-width:215px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px;color:var(--text)}
-.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px;margin-bottom:20px}.stat,.panel{background:linear-gradient(145deg,#131e31,#0e1727);border:1px solid var(--line);border-radius:16px}.stat{padding:17px}.stat-label{color:var(--muted);font-size:11px;letter-spacing:1px;font-weight:700}.stat-value{font-size:27px;font-weight:850;margin:8px 0 5px;letter-spacing:-.8px}.stat-note{font-size:11px;color:var(--muted)}.stat-value small{font-size:13px;color:var(--muted);font-weight:600}
-.main-grid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(300px,.8fr);gap:16px}.panel{padding:20px;min-width:0}.panel-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px}.panel h3{font-size:16px;margin:0;letter-spacing:.2px}.sub{color:var(--muted);font-size:12px;margin-top:5px}.tag{font-size:10px;font-weight:800;letter-spacing:.7px;border-radius:6px;padding:6px 8px;background:#142d42;color:var(--cyan);white-space:nowrap}
-.roster{display:grid;gap:9px}.player{display:flex;align-items:center;gap:12px;border:1px solid #25344d;background:#0d1625;border-radius:12px;padding:11px}.avatar{width:42px;height:42px;flex-shrink:0;border-radius:11px;display:grid;place-items:center;background:linear-gradient(145deg,#203d62,#13243c);color:var(--cyan);font-weight:900;font-size:12px}.player-info{flex:1;min-width:0}.player-name{font-weight:750;font-size:13px}.player-meta{color:var(--muted);font-size:11px;margin-top:4px}.rating{text-align:right;min-width:47px}.rating strong{font-size:17px}.rating small{display:block;color:var(--muted);font-size:9px;letter-spacing:1px}.empty{color:var(--muted);font-size:13px;padding:18px;text-align:center;border:1px dashed var(--line);border-radius:10px}
-.meter-wrap{margin:16px 0 20px}.meter-label{display:flex;justify-content:space-between;font-size:12px;margin-bottom:9px}.meter-label span:last-child{color:var(--cyan);font-weight:800}.meter{height:8px;background:#243047;border-radius:999px;overflow:hidden}.meter-fill{height:100%;width:0;background:linear-gradient(90deg,#2563eb,#38bdf8,#67e8f9);border-radius:999px;transition:width .3s}
-.actions{display:grid;grid-template-columns:1fr 1fr;gap:10px}.btn{border:1px solid var(--line);background:#18263b;color:var(--text);border-radius:10px;padding:11px 13px;font-weight:750;font-size:12px}.btn:hover{transform:translateY(-1px);border-color:#4b759f}.btn-primary{background:linear-gradient(120deg,#0284c7,#2563eb);border:0;color:white;box-shadow:0 7px 20px #2563eb33}.btn-primary:hover{filter:brightness(1.12)}.btn:disabled{opacity:.4;cursor:not-allowed;transform:none}.market{margin-top:16px}.market-list{display:grid;gap:8px}.market-player{display:flex;align-items:center;gap:9px;padding:10px;border:1px solid #263650;background:#0c1524;border-radius:11px}.market-player .player-info{flex:1}.salary{font-size:11px;color:var(--muted);white-space:nowrap}.sign{border:0;background:#123d4f;color:#67e8f9;border-radius:8px;padding:8px 10px;font-size:11px;font-weight:850}.sign:hover{background:#155e75}.sign:disabled{background:#202b3c;color:#68758a;cursor:not-allowed}
-.match-card{background:linear-gradient(140deg,#11253c,#101827);border:1px solid #24405e;border-radius:13px;padding:17px;margin-bottom:13px}.match-title{display:flex;justify-content:space-between;color:var(--muted);font-size:10px;letter-spacing:1px}.scoreboard{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:12px;text-align:center;margin:18px 0}.team-code{font-size:13px;font-weight:850}.score{font-size:32px;font-weight:900;margin-top:5px}.vs{color:#60718b;font-size:11px;font-weight:800}.result{font-size:12px;text-align:center;color:var(--cyan);font-weight:800;min-height:18px}.log{display:grid;gap:9px}.log-item{display:flex;gap:10px;font-size:12px;line-height:1.5;color:#c4d1e4}.log-dot{width:7px;height:7px;background:var(--blue);border-radius:50%;margin-top:5px;flex-shrink:0}.log-item small{display:block;color:var(--muted);font-size:10px;margin-top:2px}.notice{font-size:11px;line-height:1.65;color:var(--muted);margin-top:18px;border-top:1px solid var(--line);padding-top:14px}.footer{text-align:center;color:#63748f;font-size:11px;margin-top:24px;letter-spacing:.3px}.toast{position:fixed;bottom:22px;left:50%;transform:translate(-50%,20px);opacity:0;pointer-events:none;background:#15283e;border:1px solid #3b6388;color:#e9f7ff;padding:12px 16px;border-radius:12px;font-size:13px;box-shadow:0 12px 35px #0008;transition:.25s;z-index:5;max-width:90vw}.toast.show{opacity:1;transform:translate(-50%,0)}
-@media(max-width:850px){.main-grid{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.hero{align-items:flex-start;flex-direction:column}.team-select{width:100%}}
-@media(max-width:480px){.wrap{padding:17px 12px 35px}.topbar{align-items:flex-start}.brand h1{font-size:15px}.logo{width:42px;height:42px}.season{font-size:9px;padding:7px 8px}.panel{padding:15px}.stat{padding:13px}.stat-value{font-size:23px}.actions{grid-template-columns:1fr}.salary{display:none}}
+button,input,select{font:inherit}button{cursor:pointer;transition:.18s ease}button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
+.wrap{max-width:1440px;margin:auto;padding:22px 22px 48px}.topbar{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:22px}.brand{display:flex;align-items:center;gap:13px}.logo{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;background:linear-gradient(145deg,#38bdf8,#2563eb);font-size:25px;box-shadow:0 8px 30px #0ea5e955}.eyebrow{color:var(--blue);font-size:10px;font-weight:850;letter-spacing:2px}.brand h1{font-size:19px;letter-spacing:1.5px;margin:2px 0 0}.season{border:1px solid #245276;background:#0d2439;color:var(--cyan);border-radius:999px;padding:8px 12px;font-size:11px;font-weight:800;letter-spacing:1px}
+.hero{display:flex;align-items:flex-end;justify-content:space-between;gap:18px;margin-bottom:18px}.hero h2{font-size:clamp(27px,4vw,40px);line-height:1.1;margin:7px 0 10px;letter-spacing:-1px}.hero p{margin:0;color:var(--muted);font-size:13px;line-height:1.7}.select{background:#0d1728;border:1px solid var(--line);border-radius:10px;padding:10px 12px;color:var(--text);min-width:180px}
+.layout{display:grid;grid-template-columns:220px minmax(0,1fr);gap:16px}.sidebar{background:linear-gradient(145deg,#111c2e,#0e1727);border:1px solid var(--line);border-radius:16px;padding:12px;height:max-content;position:sticky;top:12px}.nav{width:100%;display:flex;align-items:center;gap:10px;border:1px solid transparent;background:transparent;color:#aebdd2;padding:12px;border-radius:10px;text-align:left;font-size:12px;font-weight:750;margin:3px 0}.nav:hover,.nav.active{background:#152b43;color:var(--cyan);border-color:#254867}.nav span{font-size:16px;width:20px;text-align:center}.main{min-width:0}.page{display:none}.page.active{display:block}.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:14px}.stat,.panel{background:linear-gradient(145deg,#131e31,#0e1727);border:1px solid var(--line);border-radius:15px}.stat{padding:15px}.stat-label{color:var(--muted);font-size:10px;letter-spacing:1px;font-weight:750}.stat-value{font-size:26px;font-weight:900;margin:7px 0 4px;letter-spacing:-.8px}.stat-note{font-size:10px;color:var(--muted)}.stat-value small{font-size:12px;color:var(--muted);font-weight:600}
+.grid2{display:grid;grid-template-columns:1.15fr .85fr;gap:14px}.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.panel{padding:18px;margin-bottom:14px;min-width:0}.panel-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}.panel h3{font-size:14px;margin:0;letter-spacing:.2px}.sub{color:var(--muted);font-size:11px;margin-top:5px}.tag{font-size:9px;font-weight:850;letter-spacing:.7px;border-radius:6px;padding:6px 8px;background:#142d42;color:var(--cyan);white-space:nowrap}
+.btn{border:1px solid var(--line);background:#18263b;color:var(--text);border-radius:9px;padding:10px 12px;font-weight:750;font-size:11px}.btn:hover{transform:translateY(-1px);border-color:#4b759f}.primary{background:linear-gradient(120deg,#0284c7,#2563eb);border:0;color:white}.danger{background:#3a1d2a;border-color:#633044;color:#ff9aaa}.success{background:#123d35;border-color:#23604f;color:#8af0c4}.btn:disabled{opacity:.4;cursor:not-allowed;transform:none}.actions{display:flex;gap:8px;flex-wrap:wrap}.muted{color:var(--muted)}.small{font-size:10px}.notice{font-size:10px;line-height:1.65;color:var(--muted);margin-top:12px;border-top:1px solid var(--line);padding-top:11px}
+.team-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}.team-card{border:1px solid #293b55;background:#0d1728;border-radius:10px;padding:11px;text-align:left;color:var(--text);min-width:0}.team-card:hover,.team-card.selected{border-color:var(--cyan);background:#112a40}.team-card b{display:block;font-size:13px}.team-card small{color:var(--muted);font-size:9px}.team-card .team-emoji{font-size:19px;margin-bottom:6px}.conference{margin:14px 0 7px;color:var(--cyan);font-size:11px;font-weight:850;letter-spacing:1px}
+.roster{display:grid;gap:8px}.player{display:flex;align-items:center;gap:10px;border:1px solid #25344d;background:#0d1625;border-radius:11px;padding:10px}.avatar{width:38px;height:38px;flex-shrink:0;border-radius:10px;display:grid;place-items:center;background:linear-gradient(145deg,#203d62,#13243c);color:var(--cyan);font-weight:900;font-size:11px}.player-info{flex:1;min-width:0}.player-name{font-weight:800;font-size:12px}.player-meta{color:var(--muted);font-size:10px;margin-top:3px}.rating{text-align:right;min-width:38px}.rating strong{font-size:16px}.rating small{display:block;color:var(--muted);font-size:8px;letter-spacing:1px}.player-actions{display:flex;gap:5px}.mini{padding:6px 8px;font-size:9px}.starter{color:var(--gold);font-size:9px;font-weight:800}.table-wrap{overflow:auto}table{width:100%;border-collapse:collapse;font-size:11px;min-width:520px}th{text-align:left;color:var(--muted);font-size:9px;letter-spacing:.7px;padding:10px;border-bottom:1px solid var(--line)}td{padding:10px;border-bottom:1px solid #1c2a40}tr:last-child td{border-bottom:0}.right{text-align:right}.bar{height:8px;background:#25344b;border-radius:99px;overflow:hidden}.bar>i{display:block;height:100%;background:linear-gradient(90deg,#2563eb,#38bdf8,#67e8f9);border-radius:99px}.field{display:grid;gap:6px;margin:9px 0}.field label{font-size:10px;color:var(--muted);font-weight:750}.field select,.field input{width:100%;background:#0b1525;color:var(--text);border:1px solid var(--line);border-radius:8px;padding:10px;font-size:11px}.match-card{background:linear-gradient(140deg,#11253c,#101827);border:1px solid #24405e;border-radius:13px;padding:17px}.scoreboard{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:12px;text-align:center;margin:15px 0}.score{font-size:31px;font-weight:900;margin-top:4px}.team-code{font-size:12px;font-weight:900}.result{text-align:center;color:var(--cyan);font-weight:800;font-size:11px;min-height:18px}.log{display:grid;gap:8px}.log-item{display:flex;gap:9px;font-size:11px;line-height:1.45;color:#c4d1e4}.log-dot{width:6px;height:6px;background:var(--blue);border-radius:50%;margin-top:5px;flex-shrink:0}.log-item small{display:block;color:var(--muted);font-size:9px;margin-top:2px}.pill{display:inline-block;border-radius:99px;padding:4px 7px;font-size:9px;background:#172a40;color:var(--cyan)}.green{color:var(--green)}.red{color:var(--red)}.gold{color:var(--gold)}.empty{color:var(--muted);font-size:11px;padding:18px;text-align:center;border:1px dashed var(--line);border-radius:10px}.toast{position:fixed;bottom:20px;left:50%;transform:translate(-50%,20px);opacity:0;pointer-events:none;background:#15283e;border:1px solid #3b6388;color:#e9f7ff;padding:11px 15px;border-radius:10px;font-size:12px;box-shadow:0 12px 35px #0008;transition:.25s;z-index:10;max-width:90vw}.toast.show{opacity:1;transform:translate(-50%,0)}.chart{display:flex;align-items:end;gap:5px;height:145px;padding:12px 4px 22px;border-bottom:1px solid var(--line)}.chart-col{flex:1;display:flex;align-items:center;justify-content:end;flex-direction:column;height:100%;gap:5px;min-width:0}.chart-bar{width:100%;max-width:25px;background:linear-gradient(180deg,#67e8f9,#2563eb);border-radius:5px 5px 0 0;min-height:2px}.chart-col small{font-size:8px;color:var(--muted)}.chart-col b{font-size:8px}.rank-row{display:grid;grid-template-columns:28px 1fr 48px;gap:8px;align-items:center;padding:8px 0;border-bottom:1px solid #1e2d43;font-size:10px}.rank-row:last-child{border:0}.progress{height:6px;background:#26354a;border-radius:99px;overflow:hidden}.progress i{display:block;height:100%;background:#38bdf8}.footer{text-align:center;color:#63748f;font-size:9px;margin-top:20px;letter-spacing:.3px}
+@media(max-width:1000px){.layout{grid-template-columns:1fr}.sidebar{position:static;display:grid;grid-template-columns:repeat(4,1fr)}.nav{justify-content:center;padding:9px 5px}.nav span{display:none}.team-grid{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:700px){.wrap{padding:15px 12px 35px}.hero{align-items:flex-start;flex-direction:column}.stats{grid-template-columns:repeat(2,1fr)}.grid2,.grid3{grid-template-columns:1fr}.team-grid{grid-template-columns:repeat(2,1fr)}.sidebar{grid-template-columns:repeat(3,1fr)}.nav{font-size:10px}.panel{padding:14px}.topbar{align-items:flex-start}.season{font-size:9px}}
 </style>
 </head>
 <body>
 <div class="wrap">
-  <header class="topbar">
-    <div class="brand"><div class="logo">🏀</div><div><div class="eyebrow">BASKETBALL MANAGEMENT SIM</div><h1>NBA FRONT OFFICE</h1></div></div>
-    <div class="season">SEASON 01 · GM MODE</div>
-  </header>
-  <section class="hero">
-    <div><div class="eyebrow">YOUR FRANCHISE STARTS HERE</div><h2>Build your dynasty.</h2><p>你是球隊總管。運用有限預算打造陣容，做出關鍵決策，<br>帶領你的球隊一路邁向總冠軍。</p></div>
-    <select id="teamSelect" class="team-select" aria-label="選擇球隊">
-      <option value="LAL">🏆 Los Angeles Lakers</option><option value="GSW">🌉 Golden State Warriors</option><option value="BOS">☘️ Boston Celtics</option><option value="CHI">🐂 Chicago Bulls</option><option value="MIA">🔥 Miami Heat</option>
-    </select>
+<header class="topbar">
+ <div class="brand"><div class="logo">🏀</div><div><div class="eyebrow">BASKETBALL MANAGEMENT SIM</div><h1>NBA FRONT OFFICE</h1></div></div>
+ <div class="season" id="seasonBadge">SEASON 01 · GM MODE</div>
+</header>
+<section class="hero">
+ <div><div class="eyebrow">ULTIMATE GENERAL MANAGER SIMULATOR</div><h2>Build your dynasty.</h2><p>接手一支 NBA 球隊，管理陣容、薪資與交易，透過數據決策帶領球隊爭奪總冠軍。</p></div>
+ <div class="actions"><button class="btn" id="saveBtn">儲存進度</button><button class="btn danger" id="newGameBtn">重新開始</button></div>
+</section>
+<div class="layout">
+ <aside class="sidebar">
+  <button class="nav active" data-page="dashboard"><span>▦</span> 球隊總覽</button>
+  <button class="nav" data-page="roster"><span>♟</span> 陣容管理</button>
+  <button class="nav" data-page="salary"><span>＄</span> 薪資管理</button>
+  <button class="nav" data-page="trade"><span>⇄</span> 球員交易</button>
+  <button class="nav" data-page="games"><span>🏀</span> 賽季與比賽</button>
+  <button class="nav" data-page="analytics"><span>▥</span> 數據分析</button>
+  <button class="nav" data-page="teams"><span>◎</span> 選擇球隊</button>
+ </aside>
+ <main class="main">
+  <section class="page active" id="page-dashboard">
+   <div class="stats" id="dashStats"></div>
+   <div class="grid2">
+    <div class="panel"><div class="panel-head"><div><h3>FRANCHISE OVERVIEW / 球隊概況</h3><div class="sub">球隊經營狀態與近期表現</div></div><span class="tag">DASHBOARD</span></div><div id="teamOverview"></div></div>
+    <div class="panel"><div class="panel-head"><div><h3>RECENT FORM / 最近五場</h3><div class="sub">最近五場比賽結果</div></div><span class="tag">FORM</span></div><div id="recentForm"></div><div class="notice">比賽與球員數據皆為遊戲模擬資料，非 NBA 官方即時資料。</div></div>
+   </div>
+   <div class="grid2">
+    <div class="panel"><div class="panel-head"><div><h3>CONFERENCE STANDINGS / 聯盟排名</h3><div class="sub">依模擬戰績排序</div></div></div><div id="miniStandings"></div></div>
+    <div class="panel"><div class="panel-head"><div><h3>FRONT OFFICE LOG / 球隊操作紀錄</h3><div class="sub">最近的重要決策</div></div></div><div class="log" id="dashLogs"></div></div>
+   </div>
   </section>
-  <section class="stats">
-    <div class="stat"><div class="stat-label">WIN - LOSS</div><div class="stat-value" id="record">0 - 0</div><div class="stat-note">賽季戰績</div></div>
-    <div class="stat"><div class="stat-label">TEAM RATING</div><div class="stat-value"><span id="teamRating">75</span> <small>/ 100</small></div><div class="stat-note">球員平均能力與陣容深度</div></div>
-    <div class="stat"><div class="stat-label">AVAILABLE BUDGET</div><div class="stat-value" id="budget">$24M</div><div class="stat-note">模擬可用薪資預算</div></div>
-    <div class="stat"><div class="stat-label">ROSTER SIZE</div><div class="stat-value"><span id="rosterCount">5</span> <small>players</small></div><div class="stat-note">目前球員人數</div></div>
+  <section class="page" id="page-teams">
+   <div class="panel"><div class="panel-head"><div><h3>CHOOSE YOUR FRANCHISE / 選擇你的球隊</h3><div class="sub">30 支 NBA 球隊，選擇一支球隊開始你的總管生涯</div></div><span class="tag">30 TEAMS</span></div><div class="conference">EASTERN CONFERENCE / 東區</div><div id="eastTeams" class="team-grid"></div><div class="conference">WESTERN CONFERENCE / 西區</div><div id="westTeams" class="team-grid"></div><div class="notice">切換球隊會建立該球隊的獨立經營存檔；已建立的其他球隊狀態會保留在同一個遊戲存檔中。</div></div>
   </section>
-  <div class="main-grid">
-    <div class="left-col">
-      <section class="panel">
-        <div class="panel-head"><div><h3>ACTIVE ROSTER / 球員名單</h3><div class="sub">管理你的陣容與球隊戰力</div></div><span class="tag">ROSTER</span></div>
-        <div id="roster" class="roster"></div>
-        <div class="meter-wrap"><div class="meter-label"><span>TEAM STRENGTH / 球隊戰力</span><span id="strengthLabel">75%</span></div><div class="meter"><div id="strengthBar" class="meter-fill"></div></div></div>
-        <div class="actions"><button class="btn btn-primary" id="playBtn">▶ 模擬下一場比賽</button><button class="btn" id="resetBtn">↻ 重新開始賽季</button></div>
-      </section>
-      <section class="panel market">
-        <div class="panel-head"><div><h3>FREE AGENT MARKET / 球員市場</h3><div class="sub">選擇合適的球員補強你的球隊</div></div><span class="tag">SIGNING</span></div>
-        <div id="market" class="market-list"></div>
-      </section>
+  <section class="page" id="page-roster">
+   <div class="stats" id="rosterStats"></div>
+   <div class="grid2">
+    <div class="panel"><div class="panel-head"><div><h3>ACTIVE ROSTER / 球員名單</h3><div class="sub">設定先發五人或釋出球員</div></div><span class="tag">ROSTER</span></div><div class="roster" id="rosterList"></div></div>
+    <div class="panel"><div class="panel-head"><div><h3>STARTING FIVE / 先發陣容</h3><div class="sub">選擇五位先發球員，影響球隊比賽能力</div></div></div><div id="startingFive"></div><div class="notice">每隊至少保留五名球員。釋出球員不會產生合約買斷費用（簡化規則）。</div></div>
+   </div>
+  </section>
+  <section class="page" id="page-salary">
+   <div class="stats" id="salaryStats"></div>
+   <div class="grid2">
+    <div class="panel"><div class="panel-head"><div><h3>SALARY STRUCTURE / 薪資結構</h3><div class="sub">球員年薪與球隊薪資上限</div></div><span class="tag">CAP MANAGEMENT</span></div><div id="salaryBreakdown"></div></div>
+    <div class="panel"><div class="panel-head"><div><h3>FREE AGENT MARKET / 自由球員市場</h3><div class="sub">選擇球員補強陣容</div></div></div><div id="freeAgents" class="roster"></div></div>
+   </div>
+   <div class="notice">本遊戲使用簡化薪資上限模型（上限設定為 140M），不涵蓋 NBA 真實勞資協議、例外條款、豪華稅及複雜合約規則。</div>
+  </section>
+  <section class="page" id="page-trade">
+   <div class="grid2">
+    <div class="panel"><div class="panel-head"><div><h3>TRADE CENTER / 交易中心</h3><div class="sub">選擇交易對象與球員，評估雙方交易價值</div></div><span class="tag">TRADE MACHINE</span></div>
+     <div class="field"><label>交易對象球隊</label><select id="tradeTeam"></select></div>
+     <div class="field"><label>我方送出球員</label><select id="tradeOut"></select></div>
+     <div class="field"><label>對方球員</label><select id="tradeIn"></select></div>
+     <div id="tradePreview" class="notice">選擇球員後會顯示交易評估。</div>
+     <div class="actions" style="margin-top:12px"><button class="btn primary" id="proposeTrade">提出交易</button></div>
     </div>
-    <div class="right-col">
-      <section class="panel">
-        <div class="panel-head"><div><h3>GAME CENTER / 比賽中心</h3><div class="sub">每場比賽結果都會影響賽季戰績</div></div><span class="tag">LIVE SIM</span></div>
-        <div class="match-card"><div class="match-title"><span id="gameNo">PRE-SEASON</span><span>SIMULATION</span></div><div class="scoreboard"><div><div class="team-code" id="homeCode">LAL</div><div class="score" id="homeScore">--</div></div><div class="vs">VS</div><div><div class="team-code" id="awayCode">RIVAL</div><div class="score" id="awayScore">--</div></div></div><div class="result" id="gameResult">準備好開始你的第一場比賽了嗎？</div></div>
-        <div class="panel-head"><div><h3>FRONT OFFICE LOG</h3><div class="sub">最近的球隊操作</div></div><span class="tag">ACTIVITY</span></div>
-        <div id="logs" class="log"></div>
-        <div class="notice">遊戲提醒：球員評分、薪資與比賽結果均為模擬資料，僅供娛樂，不代表 NBA 官方數據。遊戲進度會儲存在目前瀏覽器中。</div>
-      </section>
+    <div class="panel"><div class="panel-head"><div><h3>TRADE PRINCIPLES / 交易評估</h3></div></div><div id="tradeGuide"></div><div class="notice">交易成功後會同步調整兩隊球員名單及薪資。交易評估是遊戲規則，不代表真實 NBA 球隊會接受。</div></div>
+   </div>
+  </section>
+  <section class="page" id="page-games">
+   <div class="stats" id="gameStats"></div>
+   <div class="grid2">
+    <div class="panel"><div class="panel-head"><div><h3>GAME CENTER / 比賽中心</h3><div class="sub">模擬例行賽，最多 82 場</div></div><span class="tag" id="gameProgress">0 / 82</span></div>
+     <div class="match-card"><div class="small muted" id="gameNumber">PRE-SEASON</div><div class="scoreboard"><div><div class="team-code" id="homeCode">TEAM</div><div class="score" id="homeScore">--</div></div><div class="muted small">VS</div><div><div class="team-code" id="awayCode">RIVAL</div><div class="score" id="awayScore">--</div></div></div><div class="result" id="gameResult">準備好開始新賽季了嗎？</div></div>
+     <div class="actions" style="margin-top:12px"><button class="btn primary" id="playGame">▶ 模擬下一場</button><button class="btn" id="simulate10">快速模擬 10 場</button></div>
+     <div class="notice">比賽勝率依先發陣容能力、球隊整體能力與隨機因素計算。每場比賽會更新球員數據。</div>
     </div>
-  </div>
-  <div class="footer">DESIGNED FOR THE NEXT GENERATION OF GENERAL MANAGERS · NBA FRONT OFFICE</div>
+    <div class="panel"><div class="panel-head"><div><h3>PLAYOFFS / 季後賽</h3><div class="sub">例行賽結束後依分區排名決定資格</div></div></div><div id="playoffPanel"></div></div>
+   </div>
+   <div class="panel"><div class="panel-head"><div><h3>SEASON LOG / 賽季紀錄</h3></div></div><div class="log" id="gameLogs"></div></div>
+  </section>
+  <section class="page" id="page-analytics">
+   <div class="stats" id="analyticsStats"></div>
+   <div class="grid2">
+    <div class="panel"><div class="panel-head"><div><h3>SEASON PERFORMANCE / 戰績變化</h3><div class="sub">每十場比賽記錄一次勝場</div></div></div><div id="winsChart"></div></div>
+    <div class="panel"><div class="panel-head"><div><h3>TEAM PROFILE / 球隊攻守能力</h3><div class="sub">由球員能力值推估</div></div></div><div id="teamProfile"></div></div>
+   </div>
+   <div class="grid2">
+    <div class="panel"><div class="panel-head"><div><h3>PLAYER LEADERS / 球員數據排行榜</h3><div class="sub">本賽季累積數據</div></div></div><div id="playerLeaders"></div></div>
+    <div class="panel"><div class="panel-head"><div><h3>ROSTER VALUE / 陣容能力排行</h3><div class="sub">依球員能力值排序</div></div></div><div id="ratingLeaders"></div></div>
+   </div>
+  </section>
+ </main>
+</div>
+<div class="footer">NBA FRONT OFFICE · ULTIMATE GM SIMULATOR · SINGLE-FILE EDITION</div>
 </div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script>
-const teams={
- LAL:{name:"Los Angeles Lakers",code:"LAL",budget:24,players:[["A. Davis","C / PF",91,8],["L. James","SF / PF",90,8],["A. Reaves","SG",82,5],["R. Hachimura","PF",78,4],["D. Russell","PG",77,3]]},
- GSW:{name:"Golden State Warriors",code:"GSW",budget:25,players:[["S. Curry","PG",93,9],["D. Green","PF",80,5],["J. Kuminga","SF",82,5],["B. Podziemski","SG",78,4],["K. Looney","C",74,2]]},
- BOS:{name:"Boston Celtics",code:"BOS",budget:22,players:[["J. Tatum","SF / PF",94,9],["J. Brown","SG / SF",89,8],["D. White","PG / SG",84,5],["D. Holiday","PG",83,5],["A. Horford","C",77,3]]},
- CHI:{name:"Chicago Bulls",code:"CHI",budget:26,players:[["Z. LaVine","SG",84,7],["N. Vucevic","C",81,6],["C. White","PG",82,5],["P. Williams","PF",76,4],["A. Dosunmu","SG",75,3]]},
- MIA:{name:"Miami Heat",code:"MIA",budget:23,players:[["B. Adebayo","C / PF",88,8],["T. Herro","SG",85,7],["J. Butler","SF",89,8],["T. Rozier","PG",79,4],["D. Robinson","SG",77,3]]}
-};
-const freeAgents=[
- {name:"M. Turner",pos:"C",rating:84,salary:6},{name:"T. Young",pos:"PG",rating:88,salary:8},
- {name:"M. Bridges",pos:"SF",rating:86,salary:7},{name:"J. Allen",pos:"C",rating:82,salary:5},
- {name:"D. Fox",pos:"PG",rating:89,salary:9},{name:"F. Wagner",pos:"SF / PF",rating:85,salary:7},
- {name:"A. Gordon",pos:"PF",rating:80,salary:4},{name:"D. Bane",pos:"SG",rating:84,salary:6}
+const TEAM_DATA=[
+["ATL","Atlanta Hawks","東區","Southeast","🦅"],["BOS","Boston Celtics","東區","Atlantic","☘️"],["BKN","Brooklyn Nets","東區","Atlantic","🏙️"],["CHA","Charlotte Hornets","東區","Southeast","🐝"],["CHI","Chicago Bulls","東區","Central","🐂"],
+["CLE","Cleveland Cavaliers","東區","Central","⚔️"],["DET","Detroit Pistons","東區","Central","🔧"],["IND","Indiana Pacers","東區","Central","🏁"],["MIA","Miami Heat","東區","Southeast","🔥"],["MIL","Milwaukee Bucks","東區","Central","🦌"],
+["NYK","New York Knicks","東區","Atlantic","🗽"],["ORL","Orlando Magic","東區","Southeast","✨"],["PHI","Philadelphia 76ers","東區","Atlantic","🔔"],["TOR","Toronto Raptors","東區","Atlantic","🦖"],["WAS","Washington Wizards","東區","Southeast","🧙"],
+["DAL","Dallas Mavericks","西區","Southwest","🐎"],["DEN","Denver Nuggets","西區","Northwest","⛰️"],["GSW","Golden State Warriors","西區","Pacific","🌉"],["HOU","Houston Rockets","西區","Southwest","🚀"],["LAC","LA Clippers","西區","Pacific","⚓"],
+["LAL","Los Angeles Lakers","西區","Pacific","🏆"],["MEM","Memphis Grizzlies","西區","Southwest","🐻"],["MIN","Minnesota Timberwolves","西區","Northwest","🐺"],["NOP","New Orleans Pelicans","西區","Southwest","🦤"],["OKC","Oklahoma City Thunder","西區","Northwest","⚡"],
+["PHX","Phoenix Suns","西區","Pacific","☀️"],["POR","Portland Trail Blazers","西區","Northwest","🌲"],["SAC","Sacramento Kings","西區","Pacific","👑"],["SAS","San Antonio Spurs","西區","Southwest","⭐"],["UTA","Utah Jazz","西區","Northwest","🎷"]
 ];
+const POS=["PG","SG","SF","PF","C"];
+const FIRST=["Alex","Jordan","Taylor","Cameron","Drew","Riley","Morgan","Casey","Avery","Logan","Jesse","Quinn","Parker","Reese","Blake","Elliot","Kai","Noah","Mason","Ethan","Luca","Miles","Wyatt","Theo","Jules","Rowan","Emery","Finley","Hayden","Arden"];
+const LAST=["Carter","Bennett","Brooks","Hayes","Foster","Reed","Perry","Coleman","Mitchell","Turner","Bailey","Morgan","Parker","Collins","Murphy","Rivera","Price","Howard","Ward","Bell","Cooper","Gray","Jameson","Ellis","Sullivan","Ross","Powell","Long","Diaz","Wells"];
+const CAP=140, STORE="nbaFrontOfficeV2";
 const $=id=>document.getElementById(id);
-let state;
-function initialState(code){
- const t=teams[code];
- return {team:code,budget:t.budget,players:t.players.map((p,i)=>({id:"base-"+i,name:p[0],pos:p[1],rating:p[2],salary:p[3]})),wins:0,losses:0,game:0,logs:[{title:"球隊管理權已接手",detail:t.name+" · 新賽季正式開始"}],lastGame:null};
+let db, currentPage="dashboard", toastTimer;
+function makePlayer(teamIndex,j){
+ const rating=Math.max(62,Math.min(91,Math.round(70+((teamIndex*7+j*11)%19)+(j===0?7:0))));
+ return {id:`${TEAM_DATA[teamIndex][0]}-${j}`,name:`${FIRST[(teamIndex*3+j*5)%FIRST.length]} ${LAST[(teamIndex*7+j*3)%LAST.length]}`,pos:POS[j%5],rating,salary:Math.max(2,Math.round((rating-60)*.55)),stats:{pts:0,reb:0,ast:0},starter:j<5};
 }
-function save(){try{localStorage.setItem("nbaFrontOfficeSave",JSON.stringify(state))}catch(e){}}
-function load(){try{const s=JSON.parse(localStorage.getItem("nbaFrontOfficeSave"));if(s&&teams[s.team]&&Array.isArray(s.players))return s}catch(e){}return null}
-function average(){return Math.round(state.players.reduce((sum,p)=>sum+p.rating,0)/Math.max(1,state.players.length))}
-function addLog(title,detail){state.logs.unshift({title,detail});state.logs=state.logs.slice(0,6)}
-function money(n){return "$"+n+"M"}
-function toast(msg){const el=$("toast");el.textContent=msg;el.classList.add("show");clearTimeout(toast.timer);toast.timer=setTimeout(()=>el.classList.remove("show"),2500)}
-function render(){
- const team=teams[state.team],rating=average();
- $("teamSelect").value=state.team;
- $("record").textContent=state.wins+" - "+state.losses;
- $("teamRating").textContent=rating;
- $("budget").textContent=money(state.budget);
- $("rosterCount").textContent=state.players.length;
- $("strengthLabel").textContent=rating+"%";
- $("strengthBar").style.width=Math.min(100,rating)+"%";
- $("roster").innerHTML=state.players.map(p=>`<div class="player"><div class="avatar">${p.name.split(" ").map(s=>s[0]).join("").replace(".","").slice(0,3)}</div><div class="player-info"><div class="player-name">${escapeHtml(p.name)}</div><div class="player-meta">${escapeHtml(p.pos)} · 年薪 ${money(p.salary)}</div></div><div class="rating"><strong>${p.rating}</strong><small>RATING</small></div></div>`).join("");
- if(!state.players.length)$("roster").innerHTML='<div class="empty">目前沒有球員，請前往球員市場簽約。</div>';
- $("market").innerHTML=freeAgents.map((p,i)=>{const signed=state.players.some(x=>x.name===p.name);const affordable=state.budget>=p.salary;return `<div class="market-player"><div class="avatar">${p.name.split(" ").map(s=>s[0]).join("").replace(".","").slice(0,3)}</div><div class="player-info"><div class="player-name">${escapeHtml(p.name)}</div><div class="player-meta">${p.pos} · 能力 ${p.rating}</div></div><div class="salary">${money(p.salary)}/yr</div><button class="sign" data-sign="${i}" ${signed||!affordable?"disabled":""}>${signed?"已簽約":affordable?"簽下球員":"預算不足"}</button></div>`}).join("");
- $("logs").innerHTML=state.logs.map(l=>`<div class="log-item"><span class="log-dot"></span><div>${escapeHtml(l.title)}<small>${escapeHtml(l.detail)}</small></div></div>`).join("");
- $("gameNo").textContent=state.game?`GAME ${String(state.game).padStart(2,"0")}`:"PRE-SEASON";
- $("homeCode").textContent=team.code;
- if(state.lastGame){$("homeScore").textContent=state.lastGame.own;$("awayScore").textContent=state.lastGame.opp;$("awayCode").textContent=state.lastGame.rival;$("gameResult").textContent=state.lastGame.text}
- else{$("homeScore").textContent="--";$("awayScore").textContent="--";$("awayCode").textContent="RIVAL";$("gameResult").textContent="準備好開始你的第一場比賽了嗎？"}
- $("playBtn").disabled=state.game>=82;
- $("playBtn").textContent=state.game>=82?"✓ 賽季已結束":"▶ 模擬下一場比賽";
+function newTeam(i){
+ const t=TEAM_DATA[i];return {code:t[0],players:Array.from({length:8},(_,j)=>makePlayer(i,j)),wins:0,losses:0,game:0,logs:[],recent:[],history:[],lastGame:null,playoff:{round:0,wins:0,losses:0,champion:false,eliminated:false}};
 }
-function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
-$("teamSelect").addEventListener("change",e=>{state=initialState(e.target.value);addLog("已選擇新球隊","正式接手 "+teams[state.team].name);save();render();toast("已切換球隊！新賽季開始。")});
-$("market").addEventListener("click",e=>{
- const b=e.target.closest("[data-sign]");if(!b)return;
- const p=freeAgents[Number(b.dataset.sign)];
- if(state.players.some(x=>x.name===p.name)){toast("這位球員已經在你的陣容中。");return}
- if(state.budget<p.salary){toast("可用預算不足，無法完成簽約。");return}
- state.budget-=p.salary;state.players.push({...p,id:"fa-"+p.name});
- addLog("成功簽下 "+p.name,`能力評分 ${p.rating} · 模擬年薪 ${money(p.salary)}`);
- save();render();toast("簽約完成！球隊陣容已更新。");
+function freshDB(){return {version:2,season:1,active:"LAL",teams:Object.fromEntries(TEAM_DATA.map((t,i)=>[t[0],newTeam(i)])),freeAgents:Array.from({length:18},(_,i)=>({id:"FA-"+i,name:`${FIRST[(i*4+2)%FIRST.length]} ${LAST[(i*9+5)%LAST.length]}`,pos:POS[i%5],rating:Math.min(89,67+(i*7)%22),salary:Math.max(2,Math.round((67+(i*7)%22-60)*.58)),stats:{pts:0,reb:0,ast:0}})),leagueBase:Object.fromEntries(TEAM_DATA.map((t,i)=>[t[0],{wins:Math.max(18,Math.min(58,28+(i*13)%29)),losses:0}]))};}
+function team(){return db.teams[db.active]}
+function teamMeta(code){return TEAM_DATA.find(t=>t[0]===code)}
+function safeLoad(){try{let x=JSON.parse(localStorage.getItem(STORE));if(x&&x.version===2&&x.teams&&x.teams.LAL)return x}catch(e){}return null}
+function save(){try{localStorage.setItem(STORE,JSON.stringify(db));toast("遊戲進度已儲存。")}catch(e){toast("瀏覽器儲存空間不足，請匯出或清理資料。")}}
+function log(title,detail){team().logs.unshift({title,detail});team().logs=team().logs.slice(0,12)}
+function money(n){return "$"+Number(n||0).toFixed(1)+"M"}
+function salaryTotal(t=team()){return t.players.reduce((s,p)=>s+p.salary,0)}
+function avg(t=team()){return t.players.length?Math.round(t.players.reduce((s,p)=>s+p.rating,0)/t.players.length):0}
+function starters(t=team()){return t.players.filter(p=>p.starter).slice(0,5)}
+function startAvg(t=team()){let a=starters(t);return a.length?a.reduce((s,p)=>s+p.rating,0)/a.length:avg(t)}
+function toast(msg){let e=$("toast");e.textContent=msg;e.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(()=>e.classList.remove("show"),2300)}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function pct(w,l){return w+l?Math.round(w/(w+l)*100):0}
+function switchPage(p){currentPage=p;document.querySelectorAll(".page").forEach(x=>x.classList.toggle("active",x.id==="page-"+p));document.querySelectorAll(".nav").forEach(x=>x.classList.toggle("active",x.dataset.page===p));renderPage(p)}
+function standings(conf){let list=TEAM_DATA.filter(t=>!conf||t[2]===conf).map(t=>{let s=db.teams[t[0]],base=db.leagueBase[t[0]];let w=t[0]===db.active?s.wins:base.wins;let l=t[0]===db.active?s.losses:base.losses;return {code:t[0],name:t[1],wins:w,losses:l,rate:pct(w,l)}});return list.sort((a,b)=>b.rate-a.rate||b.wins-a.wins)}
+function position(){let t=teamMeta(db.active);return standings(t[2]).findIndex(x=>x.code===db.active)+1}
+function statsCards(items){return items.map(x=>`<div class="stat"><div class="stat-label">${x[0]}</div><div class="stat-value">${x[1]}</div><div class="stat-note">${x[2]}</div></div>`).join("")}
+function renderDashboard(){
+ let t=team(),m=teamMeta(db.active),w=t.wins,l=t.losses,sal=salaryTotal(),rank=position();
+ $("dashStats").innerHTML=statsCards([["WIN - LOSS",`${w} - ${l}`,"本季例行賽戰績"],["WIN RATE",pct(w,l)+"%","球隊勝率"],["TEAM RATING",avg()+`<small> / 100</small>`,"球員平均能力值"],["SALARY ROOM",money(CAP-sal),"薪資上限剩餘空間"]]);
+ $("teamOverview").innerHTML=`<div style="display:flex;align-items:center;gap:14px;margin-bottom:16px"><div style="font-size:38px">${m[4]}</div><div><div class="eyebrow">${m[0]} · ${m[3].toUpperCase()}</div><h2 style="margin:3px 0;font-size:22px">${m[1]}</h2><div class="sub">${m[2]} · 分區第 ${rank} 名</div></div></div><div class="grid3"><div><div class="small muted">球員人數</div><b>${t.players.length}</b></div><div><div class="small muted">總薪資</div><b>${money(sal)}</b></div><div><div class="small muted">已賽場次</div><b>${t.game}/82</b></div></div><div style="margin-top:16px"><div class="small muted" style="margin-bottom:7px">TEAM STRENGTH</div><div class="bar"><i style="width:${Math.min(100,avg())}%"></i></div></div>`;
+ $("recentForm").innerHTML=t.recent.length?t.recent.slice(0,5).map(x=>`<div class="rank-row"><b class="${x.won?'green':'red'}">${x.won?'W':'L'}</b><span>vs ${x.rival} <small class="muted"> · ${x.own}-${x.opp}</small></span><b class="right">${x.won?'勝':'敗'}</b></div>`).join(""):'<div class="empty">尚未進行比賽</div>';
+ $("miniStandings").innerHTML=standings(m[2]).slice(0,5).map((x,i)=>`<div class="rank-row"><b>${i+1}</b><span>${x.code} · ${x.name}</span><b class="right">${x.wins}-${x.losses}</b></div>`).join("");
+ $("dashLogs").innerHTML=logHTML(t.logs.slice(0,5));
+}
+function logHTML(items){return items.length?items.map(x=>`<div class="log-item"><span class="log-dot"></span><div>${esc(x.title)}<small>${esc(x.detail)}</small></div></div>`).join(""):'<div class="empty">目前沒有操作紀錄</div>'}
+function renderTeams(){
+ const cards=conf=>TEAM_DATA.filter(x=>x[2]===conf).map(x=>`<button class="team-card ${x[0]===db.active?'selected':''}" data-team="${x[0]}"><div class="team-emoji">${x[4]}</div><b>${x[0]}</b><small>${x[1]}</small></button>`).join("");
+ $("eastTeams").innerHTML=cards("東區");$("westTeams").innerHTML=cards("西區");
+}
+function renderRoster(){
+ let t=team();$("rosterStats").innerHTML=statsCards([["ROSTER SIZE",t.players.length,"目前球員人數"],["TEAM RATING",avg(),"整體平均能力"],["STARTING FIVE",starters().length+"/5","先發球員"],["TOTAL SALARY",money(salaryTotal()),"球隊年薪總額"]]);
+ $("rosterList").innerHTML=t.players.map(p=>`<div class="player"><div class="avatar">${p.pos}</div><div class="player-info"><div class="player-name">${esc(p.name)} ${p.starter?'<span class="starter">★ STARTER</span>':''}</div><div class="player-meta">${p.pos} · 年薪 ${money(p.salary)} · PTS ${p.stats.pts.toFixed(1)} / REB ${p.stats.reb.toFixed(1)} / AST ${p.stats.ast.toFixed(1)}</div></div><div class="rating"><strong>${p.rating}</strong><small>RATING</small></div><div class="player-actions"><button class="btn mini" data-starter="${p.id}">${p.starter?'取消先發':'設為先發'}</button><button class="btn mini danger" data-release="${p.id}" ${t.players.length<=5?'disabled':''}>釋出</button></div></div>`).join("");
+ let st=starters();$("startingFive").innerHTML=st.map((p,i)=>`<div class="rank-row"><b class="gold">${i+1}</b><span>${esc(p.name)} <small class="muted">${p.pos}</small></span><b class="right">${p.rating}</b></div>`).join("")+(st.length<5?`<div class="notice">還需要設定 ${5-st.length} 位先發球員。</div>`:'');
+}
+function renderSalary(){
+ let t=team(),sal=salaryTotal(),room=CAP-sal;
+ $("salaryStats").innerHTML=statsCards([["TOTAL PAYROLL",money(sal),"球員年薪加總"],["SALARY CAP",money(CAP),"遊戲設定薪資上限"],["CAP SPACE",money(room),"可用薪資空間"],["ROSTER SIZE",t.players.length,"目前球員人數"]]);
+ $("salaryBreakdown").innerHTML=`<div style="display:flex;justify-content:space-between;margin-bottom:8px;font-size:11px"><b>薪資使用率</b><b class="${room<0?'red':'green'}">${Math.round(sal/CAP*100)}%</b></div><div class="bar" style="height:12px"><i style="width:${Math.min(100,Math.max(0,sal/CAP*100))}%;background:${room<0?'#fb7185':''}"></i></div><div class="rank-row"><span>目前薪資</span><b class="right">${money(sal)}</b></div><div class="rank-row"><span>薪資上限</span><b class="right">${money(CAP)}</b></div><div class="rank-row"><span>薪資空間</span><b class="right ${room<0?'red':'green'}">${money(room)}</b></div><h3 style="margin:18px 0 8px">球員薪資明細</h3>${t.players.slice().sort((a,b)=>b.salary-a.salary).map(p=>`<div class="rank-row"><span>${esc(p.name)} <small class="muted">${p.pos}</small></span><b class="right">${money(p.salary)}</b></div>`).join("")}`;
+ $("freeAgents").innerHTML=db.freeAgents.slice(0,14).map(p=>`<div class="player"><div class="avatar">${p.pos}</div><div class="player-info"><div class="player-name">${esc(p.name)}</div><div class="player-meta">能力 ${p.rating} · ${money(p.salary)}/年</div></div><button class="btn mini primary" data-sign="${p.id}" ${room<p.salary?'disabled':''}>簽約</button></div>`).join("");
+}
+function fillTrade(){
+ let other=TEAM_DATA.filter(x=>x[0]!==db.active);
+ $("tradeTeam").innerHTML=other.map(x=>`<option value="${x[0]}">${x[0]} · ${x[1]}</option>`).join("");
+ updateTradeOptions();
+}
+function updateTradeOptions(){
+ let partner=$("tradeTeam").value||TEAM_DATA.find(x=>x[0]!==db.active)[0],their=db.teams[partner];
+ $("tradeOut").innerHTML=team().players.map(p=>`<option value="${p.id}">${esc(p.name)} · ${p.rating} · ${money(p.salary)}</option>`).join("");
+ $("tradeIn").innerHTML=their.players.map(p=>`<option value="${p.id}">${esc(p.name)} · ${p.rating} · ${money(p.salary)}</option>`).join("");
+ updateTradePreview();
+}
+function tradeValues(){
+ let partner=$("tradeTeam").value,own=team().players.find(p=>p.id===$("tradeOut").value),incoming=db.teams[partner].players.find(p=>p.id===$("tradeIn").value);
+ return {partner,own,incoming};
+}
+function updateTradePreview(){
+ if(!$("tradeTeam").value)return;
+ let {partner,own,incoming}=tradeValues();if(!own||!incoming)return;
+ let diff=incoming.rating-own.rating, salaryDiff=incoming.salary-own.salary;
+ $("tradePreview").innerHTML=`<b>交易價值比較</b><div class="rank-row"><span>我方送出：${esc(own.name)}</span><b class="right">${own.rating} OVR</b></div><div class="rank-row"><span>我方換入：${esc(incoming.name)}</span><b class="right">${incoming.rating} OVR</b></div><div class="rank-row"><span>能力差距</span><b class="right ${diff>=0?'green':'red'}">${diff>0?'+':''}${diff}</b></div><div class="rank-row"><span>薪資變化</span><b class="right">${salaryDiff>0?'+':''}${money(salaryDiff)}</b></div><small class="muted">系統以能力差距不超過 8 分、薪資差距不超過 25M 作為簡化接受條件。</small>`;
+}
+function renderTrade(){
+ fillTrade();$("tradeGuide").innerHTML=`<div class="rank-row"><span>能力差距</span><b class="right">最多 8 分</b></div><div class="rank-row"><span>薪資差距</span><b class="right">最多 25M</b></div><div class="rank-row"><span>最低陣容人數</span><b class="right">5 人</b></div><div class="rank-row"><span>交易結果</span><b class="right">依遊戲規則判定</b></div><p class="sub" style="line-height:1.7">公平交易更容易成功。高能力球員通常具有較高的交易價值，薪資也會影響交易可行性。</p>`;
+}
+function simulateOne(){
+ let t=team();if(t.game>=82)return;
+ let other=TEAM_DATA.filter(x=>x[0]!==db.active),rival=other[Math.floor(Math.random()*other.length)],ownRating=startAvg(),oppRating=65+Math.random()*23;
+ let chance=Math.max(.18,Math.min(.82,.5+(ownRating-oppRating)*.018));
+ let won=Math.random()<chance;
+ let ownScore=Math.round(98+(ownRating-75)*.65+Math.random()*25),oppScore=Math.round(98+(oppRating-75)*.65+Math.random()*25);
+ if((ownScore>oppScore)!==won){if(won)ownScore=oppScore+1+Math.floor(Math.random()*8);else oppScore=ownScore+1+Math.floor(Math.random()*8)}
+ t.game++;if(won)t.wins++;else t.losses++;
+ t.lastGame={own:ownScore,opp:oppScore,rival:rival[0],won};
+ t.recent.unshift({own:ownScore,opp:oppScore,rival:rival[0],won});t.recent=t.recent.slice(0,5);
+ let active=starters();if(!active.length)active=t.players.slice(0,5);
+ active.forEach(p=>{p.stats.pts+=Math.max(2,(ownScore/5)*(p.rating/Math.max(1,active.reduce((s,x)=>s+x.rating,0)))*5);p.stats.reb+=2+Math.random()*5;p.stats.ast+=1+Math.random()*4});
+ t.history.push({game:t.game,wins:t.wins});
+ log(`${won?'比賽獲勝':'比賽落敗'} · ${ownScore}-${oppScore}`,`第 ${t.game} 場 · 對手 ${rival[0]} · ${won?'取得勝利':'未能取勝'}`);
+ if(t.game===82){log("例行賽結束",`最終戰績 ${t.wins}-${t.losses}，分區排名第 ${position()} 名`);t.playoff.round=0;}
+}
+function simTen(){for(let i=0;i<10&&team().game<82;i++)simulateOne();renderAll();toast("已完成快速模擬。")}
+function renderGames(){
+ let t=team();$("gameStats").innerHTML=statsCards([["GAMES PLAYED",t.game+"/82","例行賽進度"],["WIN - LOSS",`${t.wins}-${t.losses}`,"目前戰績"],["WIN RATE",pct(t.wins,t.losses)+"%","本季勝率"],["CONFERENCE RANK","#"+position(),"目前分區排名"]]);
+ $("gameProgress").textContent=`${t.game} / 82`;$("gameNumber").textContent=t.game?`GAME ${String(t.game).padStart(2,"0")}`:"PRE-SEASON";
+ $("homeCode").textContent=db.active;
+ $("homeScore").textContent=t.lastGame?t.lastGame.own:"--";$("awayScore").textContent=t.lastGame?t.lastGame.opp:"--";$("awayCode").textContent=t.lastGame?t.lastGame.rival:"RIVAL";
+ $("gameResult").textContent=t.lastGame?(t.lastGame.won?"🏆 WIN · 拿下這場勝利！":"LOSS · 下一場再扳回一城。"):"準備好開始新賽季了嗎？";
+ $("playGame").disabled=t.game>=82;$("simulate10").disabled=t.game>=82;
+ renderPlayoffs();$("gameLogs").innerHTML=logHTML(t.logs.slice(0,10));
+}
+function renderPlayoffs(){
+ let t=team(),rank=position(),qualified=rank<=8,pl=t.playoff;
+ if(t.game<82){$("playoffPanel").innerHTML=`<div class="empty">完成 82 場例行賽後，系統會依照東西區排名決定季後賽資格。<br><br>目前分區排名：第 ${rank} 名</div>`;return}
+ if(!qualified){$("playoffPanel").innerHTML=`<div class="empty">本季例行賽排名第 ${rank} 名，未能進入前八名。<br><br>休賽季後可重新開始下一季。</div>`;return}
+ if(pl.champion){$("playoffPanel").innerHTML=`<div class="empty"><div style="font-size:35px">🏆</div><h3 class="gold">NBA CHAMPIONS!</h3>恭喜你帶領 ${db.active} 奪得總冠軍！</div><button class="btn primary" id="nextSeason" style="width:100%;margin-top:10px">開始下一季</button>`;return}
+ if(pl.eliminated){$("playoffPanel").innerHTML=`<div class="empty">季後賽旅程結束。再調整陣容，下一季捲土重來。</div><button class="btn primary" id="nextSeason" style="width:100%;margin-top:10px">開始下一季</button>`;return}
+ let names=["第一輪","分區準決賽","分區決賽","NBA 總冠軍賽"],needed=4;
+ $("playoffPanel").innerHTML=`<div class="pill">${names[pl.round]||"季後賽"} · 第 ${pl.wins+pl.losses+1} 場</div><h2 style="font-size:22px;margin:14px 0">系列賽 ${pl.wins} - ${pl.losses}</h2><p class="sub" style="line-height:1.7">採七戰四勝制。先取得四勝即可晉級，四敗則遭到淘汰。</p><button class="btn primary" id="playoffGame" style="width:100%;margin-top:10px">模擬一場季後賽</button>`;
+}
+function playoffOne(){
+ let p=team().playoff;if(p.champion||p.eliminated)return;
+ let win=Math.random()<Math.max(.25,Math.min(.78,.5+(startAvg()-75)*.012));if(win)p.wins++;else p.losses++;
+ if(p.wins===4){if(p.round===3)p.champion=true;else{p.round++;p.wins=0;p.losses=0;log("季後賽晉級","成功晉級下一輪。")}}
+ else if(p.losses===4){p.eliminated=true;log("季後賽遭到淘汰","本季季後賽結束。")}
+ else log(win?"季後賽獲勝":"季後賽落敗",`系列賽目前 ${p.wins}-${p.losses}`);
+ renderAll();
+}
+function nextSeason(){
+ let old=team(),m=teamMeta(db.active),idx=TEAM_DATA.findIndex(x=>x[0]===db.active),replacement=newTeam(idx);
+ replacement.logs=[{title:"新賽季開始",detail:`${m[1]} 開始第 ${db.season+1} 個賽季。`}];
+ db.teams[db.active]=replacement;db.season++;db.freeAgents=freshDB().freeAgents;renderAll();toast("新賽季已開始！");
+}
+function renderAnalytics(){
+ let t=team(),all=t.players.slice().sort((a,b)=>b.stats.pts-a.stats.pts);
+ $("analyticsStats").innerHTML=statsCards([["TEAM PPG",t.game?((t.history.length?0:0)+t.recent.reduce((s,x)=>s+x.own,0)/Math.max(1,t.recent.length)).toFixed(1):"—","最近五場平均得分"],["PLAYER COUNT",t.players.length,"目前陣容人數"],["TEAM RATING",avg(),"球員平均能力值"],["SEASON GAMES",t.game+"/82","已完成場次"]]);
+ let buckets=[];for(let i=0;i<t.history.length;i+=10){let end=t.history[Math.min(i+9,t.history.length-1)];buckets.push({label:Math.min(i+10,t.game),wins:end.wins})}
+ if(!buckets.length)buckets=[{label:0,wins:0}];let max=Math.max(1,...buckets.map(x=>x.wins));
+ $("winsChart").innerHTML=`<div class="chart">${buckets.map(x=>`<div class="chart-col"><b>${x.wins}</b><div class="chart-bar" style="height:${Math.max(3,x.wins/max*100)}%"></div><small>${x.label}</small></div>`).join("")}</div><div class="small muted" style="margin-top:8px">橫軸：已進行場次；縱軸：累積勝場</div>`;
+ let offense=Math.round(avg()*.92+Math.random()*0),defense=Math.round(avg()*.88+5);
+ $("teamProfile").innerHTML=`<div style="margin:14px 0"><div class="rank-row"><span>進攻能力 OFFENSE</span><b class="right">${offense}</b></div><div class="bar"><i style="width:${offense}%"></i></div></div><div style="margin:14px 0"><div class="rank-row"><span>防守能力 DEFENSE</span><b class="right">${defense}</b></div><div class="bar"><i style="width:${defense}%"></i></div></div><div class="rank-row"><span>先發平均能力</span><b class="right">${Math.round(startAvg())}</b></div><div class="rank-row"><span>替補平均能力</span><b class="right">${Math.round(t.players.filter(p=>!p.starter).reduce((s,p)=>s+p.rating,0)/Math.max(1,t.players.filter(p=>!p.starter).length))}</b></div>`;
+ $("playerLeaders").innerHTML=all.slice(0,8).map((p,i)=>`<div class="rank-row"><b>${i+1}</b><span>${esc(p.name)} <small class="muted">${p.pos} · ${p.stats.reb.toFixed(1)} REB · ${p.stats.ast.toFixed(1)} AST</small></span><b class="right">${p.stats.pts.toFixed(1)} PTS</b></div>`).join("");
+ $("ratingLeaders").innerHTML=t.players.slice().sort((a,b)=>b.rating-a.rating).map((p,i)=>`<div class="rank-row"><b>${i+1}</b><span>${esc(p.name)} <small class="muted">${p.pos}</small></span><b class="right">${p.rating}</b></div>`).join("");
+}
+function renderPage(p){if(p==="dashboard")renderDashboard();if(p==="teams")renderTeams();if(p==="roster")renderRoster();if(p==="salary")renderSalary();if(p==="trade")renderTrade();if(p==="games")renderGames();if(p==="analytics")renderAnalytics()}
+function renderAll(){ $("seasonBadge").textContent=`SEASON ${String(db.season).padStart(2,"0")} · GM MODE`;renderPage(currentPage); }
+document.querySelectorAll(".nav").forEach(b=>b.addEventListener("click",()=>switchPage(b.dataset.page)));
+$("eastTeams").addEventListener("click",e=>{let b=e.target.closest("[data-team]");if(b)selectTeam(b.dataset.team)});
+$("westTeams").addEventListener("click",e=>{let b=e.target.closest("[data-team]");if(b)selectTeam(b.dataset.team)});
+function selectTeam(code){db.active=code;saveSilent();renderAll();switchPage("dashboard");toast(`已接手 ${code}！`)}
+function saveSilent(){try{localStorage.setItem(STORE,JSON.stringify(db))}catch(e){}}
+$("rosterList").addEventListener("click",e=>{
+ let s=e.target.closest("[data-starter]"),r=e.target.closest("[data-release]");
+ if(s){let p=team().players.find(x=>x.id===s.dataset.starter);if(p.starter){p.starter=false}else if(starters().length>=5){toast("先發最多五人，請先取消一位先發。");return}else p.starter=true;saveSilent();renderRoster()}
+ if(r){let p=team().players.find(x=>x.id===r.dataset.release);if(!p||team().players.length<=5)return;team().players=team().players.filter(x=>x.id!==p.id);log("釋出球員",`${p.name} 已離開球隊，薪資空間增加 ${money(p.salary)}。`);saveSilent();renderRoster()}
 });
-$("playBtn").addEventListener("click",()=>{
- if(state.game>=82)return;
- const rating=average(),rivalRating=70+Math.floor(Math.random()*19);
- let own=Math.round(92+(rating-75)*.55+Math.random()*28);
- let opp=Math.round(94+(rivalRating-75)*.55+Math.random()*27);
- if(own===opp)own+=Math.random()<.5?1:-1;
- const won=own>opp;
- state.game++;if(won)state.wins++;else state.losses++;
- const rivals=["BOS","GSW","MIA","CHI","NYK","DEN","PHX","DAL","MIL","HOU"];
- const rival=rivals[Math.floor(Math.random()*rivals.length)]===state.team?"NYK":rivals[Math.floor(Math.random()*rivals.length)];
- state.lastGame={own,opp,rival,text:won?"🏆 WIN · 拿下這場勝利！":"⏱ LOSS · 下一場再扳回一城。"};
- addLog(`${won?"比賽獲勝":"比賽落敗"} · ${own} : ${opp}`,`第 ${state.game} 場 · 對手 ${rival}`);
- if(state.game===82)addLog("例行賽結束",state.wins>=45?"表現出色！你有機會爭奪冠軍。":"賽季結束，調整陣容再接再厲。");
- save();render();toast(won?"比賽獲勝！戰績已更新。":"比賽結束，戰績已更新。");
+$("freeAgents").addEventListener("click",e=>{let b=e.target.closest("[data-sign]");if(!b)return;let i=db.freeAgents.findIndex(p=>p.id===b.dataset.sign),p=db.freeAgents[i];if(!p)return;if(salaryTotal()+p.salary>CAP){toast("超過薪資上限，無法簽約。");return}if(team().players.length>=15){toast("球員名單已達 15 人上限。");return}team().players.push({...p,id:"signed-"+Date.now(),starter:false,stats:{pts:0,reb:0,ast:0}});db.freeAgents.splice(i,1);log("簽下自由球員",`${p.name} 加入球隊，年薪 ${money(p.salary)}。`);saveSilent();renderSalary();toast("簽約完成！")});
+$("tradeTeam").addEventListener("change",updateTradeOptions);$("tradeOut").addEventListener("change",updateTradePreview);$("tradeIn").addEventListener("change",updateTradePreview);
+$("proposeTrade").addEventListener("click",()=>{
+ let {partner,own,incoming}=tradeValues();if(!own||!incoming)return;
+ if(team().players.length<=5||db.teams[partner].players.length<=5){toast("其中一隊球員不足，無法交易。");return}
+ let diff=Math.abs(own.rating-incoming.rating),salaryDiff=Math.abs(own.salary-incoming.salary);
+ if(diff>8||salaryDiff>25){toast("交易條件不合理，對方拒絕交易。");return}
+ if(Math.random()>.82){toast("對方考慮後拒絕了這筆交易。");return}
+ team().players=team().players.filter(p=>p.id!==own.id);db.teams[partner].players=db.teams[partner].players.filter(p=>p.id!==incoming.id);
+ team().players.push({...incoming,id:"trade-"+Date.now(),starter:false});db.teams[partner].players.push({...own,id:"trade-"+Date.now()+"-opp",starter:false});
+ log("交易完成",`送出 ${own.name}，換入 ${incoming.name}（${partner}）。`);saveSilent();renderTrade();toast("交易成功！雙方陣容已更新。");
 });
-$("resetBtn").addEventListener("click",()=>{
- if(!confirm("確定要重設本賽季？目前的陣容、預算與戰績都會重置。"))return;
- state=initialState(state.team);save();render();toast("新賽季已重新開始！");
-});
-state=load()||initialState("LAL");render();
+$("playGame").addEventListener("click",()=>{simulateOne();saveSilent();renderAll()});$("simulate10").addEventListener("click",simTen);
+$("playoffPanel").addEventListener("click",e=>{if(e.target.id==="playoffGame")playoffOne();if(e.target.id==="nextSeason")nextSeason()});
+$("saveBtn").addEventListener("click",save);
+$("newGameBtn").addEventListener("click",()=>{if(!confirm("確定要刪除目前 V2 存檔並重新開始？此操作無法復原。"))return;db=freshDB();saveSilent();renderAll();switchPage("dashboard");toast("已建立全新存檔。")});
+db=safeLoad()||freshDB();renderAll();renderPage("dashboard");
 </script>
 </body>
 </html>
